@@ -1,0 +1,938 @@
+{
+  "contract_version": "w04-0.1.0",
+  "data_version": "qinghe-w04-v1.1",
+  "fields": [
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "card_no",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 0,
+      "range": {
+        "min": "C20220811000001",
+        "max": "C20260831000009"
+      }
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "hy_id",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 0,
+      "range": {
+        "min": "QH10000004",
+        "max": "QH10119679"
+      }
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "card_kind",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "体验卡",
+          "count": 1333
+        },
+        {
+          "value": "员工卡",
+          "count": 299
+        },
+        {
+          "value": "家庭季卡",
+          "count": 3823
+        },
+        {
+          "value": "异业联名卡",
+          "count": 1814
+        },
+        {
+          "value": "悦享卡（年）",
+          "count": 1201
+        },
+        {
+          "value": "悦享年卡",
+          "count": 8178
+        }
+      ]
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "st_dt",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 0,
+      "range": {
+        "min": "2022-08-11",
+        "max": "2026-08-31"
+      }
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "ed_dt",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 0,
+      "range": {
+        "min": "2023-01-30",
+        "max": "2027-08-31"
+      }
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "stop_dt",
+      "inferred_type": "string",
+      "total_count": 16648,
+      "missing_count": 15754,
+      "range": {
+        "min": "2023-02-28",
+        "max": "2026-08-31"
+      }
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "pay_amt",
+      "inferred_type": "decimal",
+      "total_count": 16648,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "0.00",
+          "count": 299
+        },
+        {
+          "value": "129.00",
+          "count": 433
+        },
+        {
+          "value": "169.00",
+          "count": 547
+        },
+        {
+          "value": "19.90",
+          "count": 350
+        },
+        {
+          "value": "199.00",
+          "count": 3593
+        },
+        {
+          "value": "249.00",
+          "count": 2260
+        },
+        {
+          "value": "29.90",
+          "count": 406
+        },
+        {
+          "value": "299.00",
+          "count": 2840
+        },
+        {
+          "value": "359.00",
+          "count": 926
+        },
+        {
+          "value": "59.00",
+          "count": 1287
+        },
+        {
+          "value": "69.00",
+          "count": 904
+        },
+        {
+          "value": "79.00",
+          "count": 1163
+        },
+        {
+          "value": "9.90",
+          "count": 577
+        },
+        {
+          "value": "99.00",
+          "count": 1063
+        }
+      ]
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "hy_id",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "range": {
+        "min": "QH10000001",
+        "max": "QH10119855"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "nm",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 5700,
+      "range": {
+        "min": "丁世强",
+        "max": "龚龙梅"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "mobile",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "range": {
+        "min": "130****0012",
+        "max": "199****9996"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "birth",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 21161,
+      "range": {
+        "min": "1930-01-13",
+        "max": "2009-12-29"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "join_dt",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "range": {
+        "min": "2018-01-04",
+        "max": "20260826"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "create_tm",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "range": {
+        "min": "2023-06-01 01:11:45",
+        "max": "2026-08-31 22:33:30"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "lv",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "普通",
+          "count": 83900
+        },
+        {
+          "value": "金卡",
+          "count": 9532
+        },
+        {
+          "value": "银卡",
+          "count": 26322
+        }
+      ]
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "stat",
+      "inferred_type": "integer",
+      "total_count": 119754,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "0",
+          "count": 22296
+        },
+        {
+          "value": "1",
+          "count": 79949
+        },
+        {
+          "value": "2",
+          "count": 5821
+        },
+        {
+          "value": "3",
+          "count": 11688
+        }
+      ]
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "src_ch",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "商城",
+          "count": 6703
+        },
+        {
+          "value": "小程序",
+          "count": 18366
+        },
+        {
+          "value": "系统导入",
+          "count": 39917
+        },
+        {
+          "value": "门店",
+          "count": 54768
+        }
+      ]
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "reg_shop",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 0,
+      "range": {
+        "min": " 1124 ",
+        "max": "Ｄ６７３"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "reg_dev",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 39917,
+      "range": {
+        "min": "0000de94bc35d29c",
+        "max": "fffff4104aa9080a"
+      }
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "tag",
+      "inferred_type": "string",
+      "total_count": 119754,
+      "missing_count": 77049,
+      "range": {
+        "min": "129元卡，预售改。",
+        "max": "高价值，门店留的联系方式待确认。"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "ord_no",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "O20240901000001",
+        "max": "O20260831000266"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "hy_id",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "QH10000001",
+        "max": "QH10119827"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "shop_cd",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": " 1124 ",
+        "max": "Ｊ９４６"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "ord_tm",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "2024-09-01 00:24:26",
+        "max": "2026-08-31 23:46:14"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "ord_stat",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "全额退款",
+          "count": 13147
+        },
+        {
+          "value": "已取消",
+          "count": 25841
+        },
+        {
+          "value": "已完成",
+          "count": 120388
+        },
+        {
+          "value": "已支付",
+          "count": 229
+        },
+        {
+          "value": "部分退款",
+          "count": 8648
+        }
+      ]
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "amt_total",
+      "inferred_type": "decimal",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "6.33",
+        "max": "2225.12"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "amt_pay",
+      "inferred_type": "decimal",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "0.00",
+        "max": "1881.35"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "amt_rfd",
+      "inferred_type": "decimal",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "0.00",
+        "max": "1881.35"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "qty",
+      "inferred_type": "integer",
+      "total_count": 168253,
+      "missing_count": 0,
+      "range": {
+        "min": "1",
+        "max": "117"
+      }
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "ch",
+      "inferred_type": "string",
+      "total_count": 168253,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "商城",
+          "count": 25239
+        },
+        {
+          "value": "小程序",
+          "count": 49617
+        },
+        {
+          "value": "门店",
+          "count": 93397
+        }
+      ]
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "shop_cd",
+      "inferred_type": "string",
+      "total_count": 403,
+      "missing_count": 0,
+      "range": {
+        "min": " 3050 ",
+        "max": "N172"
+      }
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "shop_nm",
+      "inferred_type": "string",
+      "total_count": 403,
+      "missing_count": 0,
+      "range": {
+        "min": "上海中山公园店",
+        "max": "重庆龙兴便民店"
+      }
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "area",
+      "inferred_type": "string",
+      "total_count": 403,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "华东",
+          "count": 183
+        },
+        {
+          "value": "华中",
+          "count": 30
+        },
+        {
+          "value": "华北",
+          "count": 59
+        },
+        {
+          "value": "华南",
+          "count": 89
+        },
+        {
+          "value": "西南",
+          "count": 42
+        }
+      ]
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "open_dt",
+      "inferred_type": "string",
+      "total_count": 403,
+      "missing_count": 0,
+      "range": {
+        "min": "2016-01-03",
+        "max": "2026-07-26"
+      }
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "shop_stat",
+      "inferred_type": "string",
+      "total_count": 403,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "营业",
+          "count": 400
+        },
+        {
+          "value": "闭店",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "source_file": "小林工作账_勿扰名单.csv",
+      "field": "会员号",
+      "inferred_type": "string",
+      "total_count": 121,
+      "missing_count": 0,
+      "range": {
+        "min": "QH10000419",
+        "max": "QH10103378"
+      }
+    },
+    {
+      "source_file": "小林工作账_勿扰名单.csv",
+      "field": "原因",
+      "inferred_type": "string",
+      "total_count": 121,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "其他",
+          "count": 17
+        },
+        {
+          "value": "投诉",
+          "count": 29
+        },
+        {
+          "value": "本人要求",
+          "count": 75
+        }
+      ]
+    },
+    {
+      "source_file": "小林工作账_勿扰名单.csv",
+      "field": "登记日期",
+      "inferred_type": "string",
+      "total_count": 121,
+      "missing_count": 0,
+      "range": {
+        "min": "2024-11-10",
+        "max": "2026-08-31"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "会员号",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "range": {
+        "min": "QH10000184",
+        "max": "QH10106624"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "姓名",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "range": {
+        "min": "丁天慧",
+        "max": "龚泉行"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "门店",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "range": {
+        "min": "上海中山公园店",
+        "max": "重庆龙兴便民店"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "最近购买",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "range": {
+        "min": "2024/10/17",
+        "max": "2026/6/14"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "分组",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "沉睡60天",
+          "count": 15
+        },
+        {
+          "value": "沉睡90天",
+          "count": 286
+        }
+      ]
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "回访日期",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 33,
+      "range": {
+        "min": "2026-06-01",
+        "max": "2026-08-31"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "回访结果",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 33,
+      "distribution": [
+        {
+          "value": "",
+          "count": 30
+        },
+        {
+          "value": "-",
+          "count": 2
+        },
+        {
+          "value": "已联系-无意向",
+          "count": 87
+        },
+        {
+          "value": "已联系-有意向",
+          "count": 60
+        },
+        {
+          "value": "无",
+          "count": 1
+        },
+        {
+          "value": "未接通",
+          "count": 71
+        },
+        {
+          "value": "要求不再联系",
+          "count": 26
+        },
+        {
+          "value": "说在门店用老卡买",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "备注",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 14,
+      "range": {
+        "min": "丁天慧这段时间不需要了，也请先停掉回访。",
+        "max": "黄慧铭这段时间不需要了，也请先停掉回访。"
+      }
+    },
+    {
+      "source_file": "小林工作账_回访名单.csv",
+      "field": "拉名单日期",
+      "inferred_type": "string",
+      "total_count": 301,
+      "missing_count": 0,
+      "distribution": [
+        {
+          "value": "2026-06-01",
+          "count": 27
+        },
+        {
+          "value": "2026-06-08",
+          "count": 20
+        },
+        {
+          "value": "2026-06-15",
+          "count": 23
+        },
+        {
+          "value": "2026-06-22",
+          "count": 22
+        },
+        {
+          "value": "2026-06-29",
+          "count": 19
+        },
+        {
+          "value": "2026-07-06",
+          "count": 20
+        },
+        {
+          "value": "2026-07-13",
+          "count": 17
+        },
+        {
+          "value": "2026-07-20",
+          "count": 21
+        },
+        {
+          "value": "2026-07-27",
+          "count": 19
+        },
+        {
+          "value": "2026-08-03",
+          "count": 16
+        },
+        {
+          "value": "2026-08-10",
+          "count": 21
+        },
+        {
+          "value": "2026-08-17",
+          "count": 27
+        },
+        {
+          "value": "2026-08-24",
+          "count": 19
+        },
+        {
+          "value": "2026-08-31",
+          "count": 30
+        }
+      ]
+    }
+  ],
+  "anomalies": [
+    {
+      "pattern": "完全重复行：336 条",
+      "evidence": {
+        "source_file": "crm_order_export.csv",
+        "sample_rows": [
+          1001,
+          1002,
+          1003,
+          2001,
+          3001,
+          3002,
+          3003,
+          4001,
+          4002,
+          5001,
+          5002,
+          5003,
+          6001,
+          6002,
+          7001,
+          7002,
+          8001,
+          10001,
+          10002,
+          10003
+        ]
+      }
+    },
+    {
+      "pattern": "孤儿订单：168 条 hy_id 不在会员表",
+      "evidence": {
+        "source_file": "crm_order_export.csv",
+        "sample_rows": [
+          51052,
+          51178,
+          51442,
+          58182,
+          58691,
+          67782,
+          73721,
+          73767,
+          74299,
+          75435,
+          80076,
+          80544,
+          81415,
+          81935,
+          85408,
+          85903,
+          86054,
+          86192,
+          86561,
+          86924
+        ]
+      }
+    },
+    {
+      "pattern": "金额带小数，与字典「整数分」不符：168253 条",
+      "evidence": {
+        "source_file": "crm_order_export.csv",
+        "sample_rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "pattern": "tag 含字典外标签或备注文字：14092 条会员记录",
+      "evidence": {
+        "source_file": "crm_member_export.csv",
+        "sample_rows": [
+          4,
+          9,
+          10,
+          13,
+          22,
+          33,
+          40,
+          41,
+          44,
+          57,
+          59,
+          60,
+          83,
+          97,
+          106,
+          110,
+          118,
+          138,
+          144,
+          160
+        ]
+      }
+    }
+  ],
+  "dictionary_differences": [
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "lv",
+      "dictionary_claim": "代码 1 普通，2 银卡，3 金卡",
+      "actual": "实际为中文文本 普通/银卡/金卡",
+      "impact": "等级映射须按中文取值，不能按数字代码解析"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "stat",
+      "dictionary_claim": "1 正常，2 冻结，3 注销",
+      "actual": "实际取值 ['0', '1', '2', '3']，含字典未定义的 0（22296 条）",
+      "impact": "0 的含义需向老周核实，不能直接当正常或丢弃"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "src_ch",
+      "dictionary_claim": "门店、小程序、商城",
+      "actual": "实际多出「系统导入」（39917 条）",
+      "impact": "注册渠道映射需补系统导入，且该批记录 reg_dev 为空"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "reg_shop",
+      "dictionary_claim": "4 位数字，见门店表",
+      "actual": "1130 条会员的注册门店不在门店表（会员端 490 个编码 vs 门店表 403 家）",
+      "impact": "注册门店与门店表不是同一取值范围，需核实来源"
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "field": "amt_total/amt_pay/amt_rfd",
+      "dictionary_claim": "整数，单位：分",
+      "actual": "168253 条金额带小数点，示例 61.01，以元为单位",
+      "impact": "按 Decimal 乘 100 转整数分，避免金额缩小 100 倍"
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "field": "card_kind",
+      "dictionary_claim": "悦享卡（年）、家庭季卡、异业联名卡、体验卡",
+      "actual": "实际含「悦享年卡」8178 条、「员工卡」299 条，且「悦享卡（年）」1201 条",
+      "impact": "卡种别名与契约外卡种需核实并决定映射或隔离"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "field": "tag",
+      "dictionary_claim": "多个标签用逗号分隔，取值见附录 12 项标签表",
+      "actual": "14092 条会员含字典外标签或整条备注（含触达限制、联系状态等）",
+      "impact": "标签与备注须分离；合法标签清单与备注写法需向小林核实"
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "field": "area",
+      "dictionary_claim": "华东、华南、华北",
+      "actual": "实际含 ['华东', '华中', '华北', '华南', '西南']，多出西南、华中",
+      "impact": "大区映射需补西南、华中"
+    }
+  ]
+}

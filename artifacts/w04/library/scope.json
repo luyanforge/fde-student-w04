@@ -1,0 +1,7 @@
+{
+  "customer": "青禾",
+  "report": "总部运营月报",
+  "statistics_unit": "CRM 会员账户",
+  "business_model": "models/w03.md",
+  "scope": "合成干净测试库，月末资格；不代表自然人去重或生产接入"
+}

@@ -1,0 +1,22 @@
+{
+  "orders": [
+    "order_id"
+  ],
+  "members": [
+    "member_id"
+  ],
+  "stores": [
+    "store_id"
+  ],
+  "home_stores": [
+    "store_id"
+  ],
+  "monthly": [
+    "month_start",
+    "member_id"
+  ],
+  "qualified_monthly": [
+    "month_start",
+    "member_id"
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "contract_version": "w04-0.3.0",
+  "selected_chain": "月末付费会员经营指标链路（付费资格→月末有效订单与净销售额）与覆盖边界回答调优",
+  "data_version": "qinghe-w04-v1.1",
+  "query_library_version": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+  "runs": [
+    {
+      "question": "2026年8月，月末付费会员的有效订单数和净销售额分别是多少？",
+      "agent_answer": "本次调用未完成，请查看运行记录；不能把失败当成零。",
+      "query_status": "failed",
+      "actual_queries": [],
+      "coverage_notes": {
+        "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 252,
+          "card": 299,
+          "shop": 0
+        },
+        "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+      },
+      "bad_case": true,
+      "bad_case_reason": "首次调用时上游模型服务 llama-swap 正在切换/加载 35B 模型，149 秒后连接重置返回 MODEL_HTTP_500；未产生回答与查询，换目录重跑并保留本失败证据。"
+    },
+    {
+      "question": "2026年8月，月末付费会员的有效订单数和净销售额分别是多少？",
+      "agent_answer": "2026年8月（2026-08-01 至 2026-08-31）月末付费会员口径：\n- 有效订单数：761 笔\n- 净销售额：86,019.18 元（8,601,918 分）\n\n统计范围与口径：先按 2026-08-31 月末资格筛出具备付费会员资格的 CRM 会员账户，再统计这些账户在该自然月内、全渠道全门店的有效订单（状态为已支付、且实付金额减退款后大于零；取消单与全额退款单不计），不要求订单发生当天账户就已具备资格。订单归属按下单日期落在 2026 年 8 月，本次为完整自然月汇总，未按门店、地区或渠道拆分。\n\n两点限制：人数口径按会员账户计，不等于跨系统去重后的自然人数；数据来自新 CRM 导出（覆盖 2024-09-01 至 2026-09-01），门店老收银系统与旧 POS 的部分会员消费记录未纳入，因此净销售额可能略低于门店实际流水。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "SELECT\n  SUM(valid_orders) AS monthly_paid_order_count\n  , SUM(net_sales_cents) AS monthly_paid_sales_cents\nFROM \"data\".\"main\".\"qualified_monthly\" qualified_monthly_src_10000\nWHERE DATE_TRUNC('day', month_start) BETWEEN '2026-08-01' AND '2026-08-31'",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "monthly_paid_order_count",
+                "monthly_paid_sales_cents"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "group_by": [],
+              "filters": []
+            },
+            "sql": "SELECT\n  SUM(valid_orders) AS monthly_paid_order_count\n  , SUM(net_sales_cents) AS monthly_paid_sales_cents\nFROM \"data\".\"main\".\"qualified_monthly\" qualified_monthly_src_10000\nWHERE DATE_TRUNC('day', month_start) BETWEEN '2026-08-01' AND '2026-08-31'",
+            "columns": [
+              "monthly_paid_order_count",
+              "monthly_paid_sales_cents"
+            ],
+            "rows": [
+              [
+                761,
+                8601918
+              ]
+            ],
+            "seconds": 0.046,
+            "units": {
+              "monthly_paid_order_count": "count",
+              "monthly_paid_sales_cents": "cents"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+            "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+            "coverage_notes": {
+              "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 252,
+                "card": 299,
+                "shop": 0
+              },
+              "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 252,
+          "card": 299,
+          "shop": 0
+        },
+        "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "2026年8月，按门店大区分别统计月末付费会员的净销售额是多少？",
+      "agent_answer": "指标可查（月末付费会员净销售额 monthly_paid_sales_cents，2026-08 为完整自然月、在数据覆盖 2024-09-01~2026-09-01 内），但该指标只支持完整自然月、全渠道、全门店口径，本次可用维度仅有会员账户、会员等级、统计日/统计月，没有“门店大区”维度；门店/大区拆分属于当前不存在的能力，故不支持按门店大区分别统计。可改为：2026-08 全门店口径的月末付费会员净销售额单值，或按会员等级（普通/银卡/金卡）分组。",
+      "query_status": "not_executed",
+      "actual_queries": [],
+      "coverage_notes": {
+        "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 252,
+          "card": 299,
+          "shop": 0
+        },
+        "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+      },
+      "bad_case": false,
+      "bad_case_reason": ""
+    },
+    {
+      "question": "2026年8月，青禾全公司的净销售额是多少？",
+      "agent_answer": "2026年8月（下单日期在 2026-08-01 至 2026-08-31 之间）青禾的净销售额为 758,278.05 元。\n\n口径说明：净销售额取已支付订单的实付金额扣减退款后的合计，取消单不计入，并按订单原始下单日期归属月份；金额在库中以分存储，此处已换算为元。\n\n覆盖边界：本次数据仅来自新 CRM 导出的四个文件（会员、订单、会员卡、门店），门店老收银系统的一部分会员消费记录以及旧 POS 尚未导出，小林的回访/勿扰工作账只作对照核验、未进查询库。因此 758,278.05 元应表述为“新 CRM 导出口径”的 8 月净销售额，不等于全公司或全渠道真实合计，也未导出的那部分不能按零处理，同样不宜据此外推全年或全渠道总额。\n\n数据质量：订单在按页拉取时存在页间重复，已去重 336 条；另有 252 条订单、299 张会员卡进入隔离区（会员、门店无隔离），这些隔离记录未计入上述金额。此外门店主表仅 403 家，若后续做门店/大区拆分，新门店编码对应的记录会计入总体但无法归属到具体门店或大区——本次问的是整体合计，不受该限制影响。\n\n另需提示：统计单位为 CRM 会员账户，会员数为账户口径，不代表已做自然人去重。",
+      "query_status": "executed",
+      "actual_queries": [
+        {
+          "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+          "result": {
+            "status": "ok",
+            "intent": {
+              "metrics": [
+                "net_sales_cents"
+              ],
+              "start": "2026-08-01",
+              "end": "2026-09-01",
+              "group_by": [],
+              "filters": []
+            },
+            "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+            "columns": [
+              "net_sales_cents"
+            ],
+            "rows": [
+              [
+                75827805
+              ]
+            ],
+            "seconds": 0.047,
+            "units": {
+              "net_sales_cents": "cents"
+            },
+            "data_version": "qinghe-w04-v1.1",
+            "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+            "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+            "coverage_notes": {
+              "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+              "time_range": {
+                "start": "2024-09-01",
+                "end_exclusive": "2026-09-01"
+              },
+              "quarantined": {
+                "member": 0,
+                "order": 252,
+                "card": 299,
+                "shop": 0
+              },
+              "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+            }
+          },
+          "error": null
+        }
+      ],
+      "coverage_notes": {
+        "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+        "time_range": {
+          "start": "2024-09-01",
+          "end_exclusive": "2026-09-01"
+        },
+        "quarantined": {
+          "member": 0,
+          "order": 252,
+          "card": 299,
+          "shop": 0
+        },
+        "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+      },
+      "bad_case": false,
+      "bad_case_reason": "",
+      "tuning": {
+        "before": {
+          "agent_answer": "2026年8月（下单日期在 2026-08-01 至 2026-08-31 之间）青禾全口径订单的净销售额为 758,278.05 元（原始值 75,827,805 分）。\n\n口径说明：\n- 统计范围为全部订单，按订单成交门店计算，未按会员归属门店或某个大区/门店名做筛选，因此是\"全公司\"合计；未按门店、地区分组，只有这一个总数。\n- 净销售额 = 已支付订单的实付金额扣减退款，取消单不计入；归属月份按原订单下单日期确定。\n- 数据限制：本次库只包含新 CRM 导出的会员、订单、会员卡、门店四类数据（时间覆盖 2024-09-01 至 2026-09-01），门店老收银系统的部分会员消费记录与旧 POS 未导出，另有 252 笔订单在入库校验时被隔离，故该金额应视为新 CRM 口径的下限值；订单页间重复已去重。\n- 金额为元，保留两位小数。",
+          "query_status": "executed",
+          "actual_queries": [
+            {
+              "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+              "result": {
+                "status": "ok",
+                "intent": {
+                  "metrics": [
+                    "net_sales_cents"
+                  ],
+                  "start": "2026-08-01",
+                  "end": "2026-09-01",
+                  "group_by": [],
+                  "filters": []
+                },
+                "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+                "columns": [
+                  "net_sales_cents"
+                ],
+                "rows": [
+                  [
+                    75827805
+                  ]
+                ],
+                "seconds": 0.046,
+                "units": {
+                  "net_sales_cents": "cents"
+                },
+                "data_version": "qinghe-w04-v1.1",
+                "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+                "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+                "coverage_notes": {
+                  "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+                  "time_range": {
+                    "start": "2024-09-01",
+                    "end_exclusive": "2026-09-01"
+                  },
+                  "quarantined": {
+                    "member": 0,
+                    "order": 252,
+                    "card": 299,
+                    "shop": 0
+                  },
+                  "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+                }
+              },
+              "error": null
+            }
+          ],
+          "coverage_notes": {
+            "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+            "time_range": {
+              "start": "2024-09-01",
+              "end_exclusive": "2026-09-01"
+            },
+            "quarantined": {
+              "member": 0,
+              "order": 252,
+              "card": 299,
+              "shop": 0
+            },
+            "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+          },
+          "bad_case": true,
+          "bad_case_reason": "调优前回答把新 CRM 导出的数据结论表述为「全公司合计」，只在末尾补一句老收银与旧 POS 未导出，结论仍按全公司下，违反任务书第 12 步「只在末尾补一句数据不全、结论仍按全公司下的不算解决」。"
+        },
+        "change_location": "提示词／上下文",
+        "change": "在 customer/w04/answer_prompt.txt 增加 W04 覆盖边界段：要求主结论明确限定为「新 CRM 导出口径」，不得表述为全公司或全渠道真实合计；未导出来源不能当零也不能外推；门店/大区拆分须说明门店维度只覆盖已提供的门店主表。",
+        "reason": "定位问题在回答提示词／上下文层：原提示词虽提及 data_context 覆盖，但未要求把覆盖边界写进主结论，导致 Agent 把部分覆盖下的数值外推为全公司。只改这一处，用完全相同的问题复测。"
+      }
+    }
+  ]
+}

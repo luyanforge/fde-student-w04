@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "intent": {
+    "metrics": [
+      "net_sales_cents"
+    ],
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "group_by": [],
+    "filters": []
+  },
+  "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+  "columns": [
+    "net_sales_cents"
+  ],
+  "rows": [
+    [
+      75827805
+    ]
+  ],
+  "seconds": 0.046,
+  "units": {
+    "net_sales_cents": "cents"
+  },
+  "data_version": "qinghe-w04-v1.1",
+  "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+  "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+  "coverage_notes": {
+    "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+    "time_range": {
+      "start": "2024-09-01",
+      "end_exclusive": "2026-09-01"
+    },
+    "quarantined": {
+      "member": 0,
+      "order": 252,
+      "card": 299,
+      "shop": 0
+    },
+    "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+  },
+  "answer": "2026年8月（下单日期在 2026-08-01 至 2026-08-31 之间）青禾全口径订单的净销售额为 758,278.05 元（原始值 75,827,805 分）。\n\n口径说明：\n- 统计范围为全部订单，按订单成交门店计算，未按会员归属门店或某个大区/门店名做筛选，因此是\"全公司\"合计；未按门店、地区分组，只有这一个总数。\n- 净销售额 = 已支付订单的实付金额扣减退款，取消单不计入；归属月份按原订单下单日期确定。\n- 数据限制：本次库只包含新 CRM 导出的会员、订单、会员卡、门店四类数据（时间覆盖 2024-09-01 至 2026-09-01），门店老收银系统的部分会员消费记录与旧 POS 未导出，另有 252 笔订单在入库校验时被隔离，故该金额应视为新 CRM 口径的下限值；订单页间重复已去重。\n- 金额为元，保留两位小数。",
+  "question": "2026年8月，青禾全公司的净销售额是多少？",
+  "trace_id": "e6e7849e-cb0f-40fe-aee5-34a160084f69",
+  "elapsed_seconds": 6.438,
+  "model_usage": {
+    "prompt_tokens": 14127,
+    "completion_tokens": 740,
+    "total_tokens": 14867
+  },
+  "model_calls_with_usage": 2
+}

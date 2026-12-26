@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "intent": {
+    "metrics": [
+      "monthly_paid_order_count",
+      "monthly_paid_sales_cents"
+    ],
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "group_by": [],
+    "filters": []
+  },
+  "sql": "SELECT\n  SUM(valid_orders) AS monthly_paid_order_count\n  , SUM(net_sales_cents) AS monthly_paid_sales_cents\nFROM \"data\".\"main\".\"qualified_monthly\" qualified_monthly_src_10000\nWHERE DATE_TRUNC('day', month_start) BETWEEN '2026-08-01' AND '2026-08-31'",
+  "columns": [
+    "monthly_paid_order_count",
+    "monthly_paid_sales_cents"
+  ],
+  "rows": [
+    [
+      761,
+      8601918
+    ]
+  ],
+  "seconds": 0.046,
+  "units": {
+    "monthly_paid_order_count": "count",
+    "monthly_paid_sales_cents": "cents"
+  },
+  "data_version": "qinghe-w04-v1.1",
+  "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+  "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+  "coverage_notes": {
+    "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+    "time_range": {
+      "start": "2024-09-01",
+      "end_exclusive": "2026-09-01"
+    },
+    "quarantined": {
+      "member": 0,
+      "order": 252,
+      "card": 299,
+      "shop": 0
+    },
+    "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+  },
+  "answer": "2026年8月（2026-08-01 至 2026-08-31）月末付费会员口径：\n- 有效订单数：761 笔\n- 净销售额：86,019.18 元（8,601,918 分）\n\n统计范围与口径：先按 2026-08-31 月末资格筛出具备付费会员资格的 CRM 会员账户，再统计这些账户在该自然月内、全渠道全门店的有效订单（状态为已支付、且实付金额减退款后大于零；取消单与全额退款单不计），不要求订单发生当天账户就已具备资格。订单归属按下单日期落在 2026 年 8 月，本次为完整自然月汇总，未按门店、地区或渠道拆分。\n\n两点限制：人数口径按会员账户计，不等于跨系统去重后的自然人数；数据来自新 CRM 导出（覆盖 2024-09-01 至 2026-09-01），门店老收银系统与旧 POS 的部分会员消费记录未纳入，因此净销售额可能略低于门店实际流水。",
+  "question": "2026年8月，月末付费会员的有效订单数和净销售额分别是多少？",
+  "trace_id": "7549e724-8599-4c89-bc39-680bc48fc785",
+  "elapsed_seconds": 6.312,
+  "model_usage": {
+    "prompt_tokens": 14511,
+    "completion_tokens": 670,
+    "total_tokens": 15181
+  },
+  "model_calls_with_usage": 2
+}

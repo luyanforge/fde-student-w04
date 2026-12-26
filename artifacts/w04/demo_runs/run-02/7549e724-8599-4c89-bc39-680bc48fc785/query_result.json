@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "intent": {
+    "metrics": [
+      "monthly_paid_order_count",
+      "monthly_paid_sales_cents"
+    ],
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "group_by": [],
+    "filters": []
+  },
+  "sql": "SELECT\n  SUM(valid_orders) AS monthly_paid_order_count\n  , SUM(net_sales_cents) AS monthly_paid_sales_cents\nFROM \"data\".\"main\".\"qualified_monthly\" qualified_monthly_src_10000\nWHERE DATE_TRUNC('day', month_start) BETWEEN '2026-08-01' AND '2026-08-31'",
+  "columns": [
+    "monthly_paid_order_count",
+    "monthly_paid_sales_cents"
+  ],
+  "rows": [
+    [
+      761,
+      8601918
+    ]
+  ],
+  "seconds": 0.046,
+  "units": {
+    "monthly_paid_order_count": "count",
+    "monthly_paid_sales_cents": "cents"
+  },
+  "data_version": "qinghe-w04-v1.1",
+  "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+  "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+  "coverage_notes": {
+    "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+    "time_range": {
+      "start": "2024-09-01",
+      "end_exclusive": "2026-09-01"
+    },
+    "quarantined": {
+      "member": 0,
+      "order": 252,
+      "card": 299,
+      "shop": 0
+    },
+    "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "code": "MODEL_HTTP_500",
+  "reason": "本次调用未完成，请查看运行记录；不能把失败当成零。",
+  "question": "2026年8月，月末付费会员的有效订单数和净销售额分别是多少？",
+  "trace_id": "3262b50d-3e29-4484-b9aa-3ecf05b395df",
+  "elapsed_seconds": 148.985,
+  "model_usage": {},
+  "model_calls_with_usage": 0
+}

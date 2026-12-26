@@ -1,0 +1,32 @@
+[
+  {
+    "dimension_id": "store",
+    "missing_facts": "1660 条订单的 shop_cd 为 2025 年后带字母前缀的新门店编码，不在本次 crm_shop.csv 的 403 家旧门店主表中；门店主表未导出新店，属数据暂缺，订单为合法销售不隔离。",
+    "reason": "W04 数据暂缺：门店主表不全（老周访谈 MSG-09926/09934：2025 年后新开门店带字母前缀；覆盖说明与 data_diagnosis.md 待补门店主数据清单）。"
+  },
+  {
+    "dimension_id": "home_store",
+    "missing_facts": "1130 条会员的 reg_shop 不在门店表（会员端 490 个编码 vs 门店表 403 家），差集为 2025 年后带字母前缀的新门店编码；属门店主表数据暂缺，会员为合法账户不隔离。",
+    "reason": "W04 数据暂缺：门店主表不全（老周访谈 MSG-09934；覆盖说明与 data_diagnosis.md 待补门店主数据清单）。"
+  },
+  {
+    "dimension_id": "store__region",
+    "missing_facts": "1660 条订单所属新门店缺门店主表，因而缺大区（region）取值；不按未知门店推断大区、不记为其他大区。",
+    "reason": "W04 数据暂缺：门店主表未含新门店及其大区归属，登记为待核。"
+  },
+  {
+    "dimension_id": "store__store_name",
+    "missing_facts": "1660 条订单所属新门店缺门店主表，因而缺门店名称（store_name）取值。",
+    "reason": "W04 数据暂缺：门店主表未含新门店名称，登记为待核。"
+  },
+  {
+    "dimension_id": "home_store__region",
+    "missing_facts": "1130 条会员的注册门店缺门店主表，因而缺注册门店大区（region）取值。",
+    "reason": "W04 数据暂缺：注册门店主数据缺口，登记为待核。"
+  },
+  {
+    "dimension_id": "home_store__store_name",
+    "missing_facts": "1130 条会员的注册门店缺门店主表，因而缺注册门店名称（store_name）取值。",
+    "reason": "W04 数据暂缺：注册门店主数据缺口，登记为待核。"
+  }
+]

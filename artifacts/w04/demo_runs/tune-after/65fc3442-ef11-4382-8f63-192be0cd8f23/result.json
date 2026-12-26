@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "intent": {
+    "metrics": [
+      "net_sales_cents"
+    ],
+    "start": "2026-08-01",
+    "end": "2026-09-01",
+    "group_by": [],
+    "filters": []
+  },
+  "sql": "SELECT\n  SUM(case when status = 'paid' then paid_cents - refund_cents else 0 end) AS net_sales_cents\nFROM \"data\".\"main\".\"observed_orders\" orders_src_10000\nWHERE DATE_TRUNC('day', ordered_at) BETWEEN '2026-08-01' AND '2026-08-31'",
+  "columns": [
+    "net_sales_cents"
+  ],
+  "rows": [
+    [
+      75827805
+    ]
+  ],
+  "seconds": 0.047,
+  "units": {
+    "net_sales_cents": "cents"
+  },
+  "data_version": "qinghe-w04-v1.1",
+  "data_sha256": "8f0c0d72356c0bc7427f2414ce16ca516561ab897974ffbc897e6a67afd865f4",
+  "catalog_sha256": "b1c0571cd270ec2b9bda7bfec0f1b82fd53b0bab53018a33cc2a3f9c1c580b2f",
+  "coverage_notes": {
+    "source": "新 CRM 导出的会员、订单、会员卡、门店 4 个文件；门店老收银系统的一部分会员消费记录、旧 POS 未导出，小林回访/勿扰工作账仅作对照核验不导入查询库。",
+    "time_range": {
+      "start": "2024-09-01",
+      "end_exclusive": "2026-09-01"
+    },
+    "quarantined": {
+      "member": 0,
+      "order": 252,
+      "card": 299,
+      "shop": 0
+    },
+    "notes": "订单按页拉取存在页间重复；字典 v2.3 未同步 stat 0、src_ch 系统导入、金额元单位、新增标签与大区、卡种别名与员工卡（均经老周/小林/陈姐访谈核实）。"
+  },
+  "answer": "2026年8月（下单日期在 2026-08-01 至 2026-08-31 之间）青禾的净销售额为 758,278.05 元。\n\n口径说明：净销售额取已支付订单的实付金额扣减退款后的合计，取消单不计入，并按订单原始下单日期归属月份；金额在库中以分存储，此处已换算为元。\n\n覆盖边界：本次数据仅来自新 CRM 导出的四个文件（会员、订单、会员卡、门店），门店老收银系统的一部分会员消费记录以及旧 POS 尚未导出，小林的回访/勿扰工作账只作对照核验、未进查询库。因此 758,278.05 元应表述为“新 CRM 导出口径”的 8 月净销售额，不等于全公司或全渠道真实合计，也未导出的那部分不能按零处理，同样不宜据此外推全年或全渠道总额。\n\n数据质量：订单在按页拉取时存在页间重复，已去重 336 条；另有 252 条订单、299 张会员卡进入隔离区（会员、门店无隔离），这些隔离记录未计入上述金额。此外门店主表仅 403 家，若后续做门店/大区拆分，新门店编码对应的记录会计入总体但无法归属到具体门店或大区——本次问的是整体合计，不受该限制影响。\n\n另需提示：统计单位为 CRM 会员账户，会员数为账户口径，不代表已做自然人去重。",
+  "question": "2026年8月，青禾全公司的净销售额是多少？",
+  "trace_id": "65fc3442-ef11-4382-8f63-192be0cd8f23",
+  "elapsed_seconds": 5.953,
+  "model_usage": {
+    "prompt_tokens": 14270,
+    "completion_tokens": 852,
+    "total_tokens": 15122
+  },
+  "model_calls_with_usage": 2
+}

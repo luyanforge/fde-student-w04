@@ -1,0 +1,230 @@
+{
+  "contract_version": "w04-0.1.0",
+  "data_version": "qinghe-w04-v1.1",
+  "field_mapping": [
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "hy_id"
+      ],
+      "target": "members.member_id",
+      "transformation": "保留会员号"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "join_dt"
+      ],
+      "target": "members.registered_at",
+      "transformation": "多格式日期解析为 ISO 日期"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "reg_shop"
+      ],
+      "target": "members.home_store_id",
+      "transformation": "保留原注册门店编码（2025 后含字母前缀）"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "lv"
+      ],
+      "target": "members.tier",
+      "transformation": "按中文等级原值保留"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "stat"
+      ],
+      "target": "members.account_status",
+      "transformation": "0 未激活、1 活跃、2 冻结、3 注销"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "src_ch"
+      ],
+      "target": "members.registered_channel",
+      "transformation": "保留含系统导入的渠道取值"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "create_tm"
+      ],
+      "target": "members.created_at",
+      "transformation": "取建档日期为 ISO 日期"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "tag"
+      ],
+      "target": "member_tags.tag",
+      "transformation": "仅 16 项确认标签进入标签表"
+    },
+    {
+      "source_file": "crm_member_export.csv",
+      "source_fields": [
+        "tag"
+      ],
+      "target": "member_notes.raw_text",
+      "transformation": "完整原值保留，非标签文字按原顺序记为备注并识别触达限制"
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "source_fields": [
+        "ord_no",
+        "hy_id",
+        "shop_cd",
+        "ord_tm",
+        "ord_stat",
+        "amt_total",
+        "amt_pay",
+        "amt_rfd",
+        "qty",
+        "ch"
+      ],
+      "target": "orders.*",
+      "transformation": "金额按元乘 100 转整数分；状态映射 paid/cancelled；孤儿与超额退款隔离、完全重复去重"
+    },
+    {
+      "source_file": "crm_card_export.csv",
+      "source_fields": [
+        "card_no",
+        "hy_id",
+        "card_kind",
+        "st_dt",
+        "ed_dt",
+        "stop_dt",
+        "pay_amt"
+      ],
+      "target": "cards.*",
+      "transformation": "悦享卡（年）别名归一为悦享年卡；员工卡隔离；金额元转分；日期 ISO 化"
+    },
+    {
+      "source_file": "crm_shop.csv",
+      "source_fields": [
+        "shop_cd",
+        "shop_nm",
+        "area"
+      ],
+      "target": "stores.*",
+      "transformation": "保留含西南、华中在内的大区取值"
+    }
+  ],
+  "record_counts": [
+    {
+      "record_type": "member",
+      "read": 119754,
+      "accepted": 119754,
+      "quarantined": 0,
+      "deduplicated": 0,
+      "reconciliation": {
+        "balanced": true,
+        "evidence": "源文件 119754 = 接受 119754 + 隔离 0 + 去重 0；库内 119754"
+      }
+    },
+    {
+      "record_type": "order",
+      "read": 168253,
+      "accepted": 167665,
+      "quarantined": 252,
+      "deduplicated": 336,
+      "reconciliation": {
+        "balanced": true,
+        "evidence": "源文件 168253 = 接受 167665 + 隔离 252 + 去重 336；库内 167665"
+      }
+    },
+    {
+      "record_type": "card",
+      "read": 16648,
+      "accepted": 16349,
+      "quarantined": 299,
+      "deduplicated": 0,
+      "reconciliation": {
+        "balanced": true,
+        "evidence": "源文件 16648 = 接受 16349 + 隔离 299 + 去重 0；库内 16349"
+      }
+    },
+    {
+      "record_type": "shop",
+      "read": 403,
+      "accepted": 403,
+      "quarantined": 0,
+      "deduplicated": 0,
+      "reconciliation": {
+        "balanced": true,
+        "evidence": "源文件 403 = 接受 403 + 隔离 0 + 去重 0；库内 403"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source_file": "crm_order_export.csv",
+      "source_row": 1,
+      "status": "accepted",
+      "destination": "orders.csv 记录 1",
+      "reason": "字段、单位、日期和关联符合契约"
+    },
+    {
+      "source_file": "crm_order_export.csv",
+      "source_row": 2851,
+      "status": "quarantined",
+      "destination": "quarantine.csv 记录 1",
+      "reason": "REFUND_EXCEEDS_PAID"
+    }
+  ],
+  "repeat_import": {
+    "first_run_id": "D:\\0_courses\\fde\\w04\\代码\\fde-agent-w04\\.runtime\\w04\\run-03\\project-a",
+    "second_run_id": "D:\\0_courses\\fde\\w04\\代码\\fde-agent-w04\\.runtime\\w04\\run-03\\project-b",
+    "before": {
+      "cards": 16349,
+      "member_notes": 8878,
+      "member_tags": 56215,
+      "members": 119754,
+      "monthly": 96553,
+      "observed_orders": 167665,
+      "orders": 167665,
+      "qualified_monthly": 12285,
+      "quarantine": 551,
+      "raw_cards": 16349,
+      "raw_member_notes": 8878,
+      "raw_member_tags": 56215,
+      "raw_members": 119754,
+      "raw_orders": 167665,
+      "raw_quarantine": 551,
+      "raw_stores": 403,
+      "stores": 403,
+      "time_spine": 730
+    },
+    "after": {
+      "cards": 16349,
+      "member_notes": 8878,
+      "member_tags": 56215,
+      "members": 119754,
+      "monthly": 96553,
+      "observed_orders": 167665,
+      "orders": 167665,
+      "qualified_monthly": 12285,
+      "quarantine": 551,
+      "raw_cards": 16349,
+      "raw_member_notes": 8878,
+      "raw_member_tags": 56215,
+      "raw_members": 119754,
+      "raw_orders": 167665,
+      "raw_quarantine": 551,
+      "raw_stores": 403,
+      "stores": 403,
+      "time_spine": 730
+    },
+    "row_counts_equal": true
+  },
+  "test_result": {
+    "passed": true,
+    "details": "清洗后订单 167665 条，实付 1708422813 分；两次独立导入计数、金额逐项比对。"
+  }
+}

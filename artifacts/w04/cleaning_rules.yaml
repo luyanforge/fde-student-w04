@@ -1,0 +1,81 @@
+{
+  "contract_version": "w04-0.1.0",
+  "data_version": "qinghe-w04-v1.1",
+  "tag_cleaning": {
+    "delimiters": [",", "，", ";", "；", "/", " "],
+    "legal_tags_source": "tags.txt",
+    "hyphenated_tag_handling": "先按完整合法标签精确匹配，连字符属于标签名本身（如 母婴-0到3岁、母婴-3到6岁），不得按连字符拆分或删除；带前缀的说明（如 熟客-店长认识、联系状态-下班后再问、卡务-11月办卡，门店留有登记）按完整备注保留",
+    "unknown_tag_handling": "仅 16 个经小林访谈确认的正式标签进入 member_tags（字典 12 项 + 2025 新增 夜间购物、会员日活跃、小程序偏好、银发族）；其余一律作为完整备注进 member_notes，不新增未确认标准标签，暂定标签在诊断报告列为待核",
+    "note_extraction": "按分隔符切分后，非 16 标签的每一段按原顺序记为一条备注；含「关键词-说明」且说明内部带逗号/分号的（如 卡务-11月办卡，门店留有登记）合并为完整一条、内部标点保留；raw_text 保留 tag 字段完整原值，source_file/source_row/source_field=tag 同时保留；分类按开头关键词判定，触达限制仅认「勿发短信」「勿打电话」开头"
+  },
+  "invalid_values": [
+    {
+      "source_fields": ["birth", "reg_dev", "stop_dt"],
+      "values": ["", "NULL", "-", "无"],
+      "action": "keep_raw",
+      "reason": "来源缺失标记；出生日与注册设备、提前终止日按缺失处理，不推断补齐"
+    },
+    {
+      "source_fields": ["tag"],
+      "values": ["", "NULL", "-", "无"],
+      "action": "keep_raw",
+      "reason": "空标签按缺失处理，不产生标签或备注"
+    }
+  ],
+  "abnormal_records": [
+    {
+      "rule_id": "orphan_order",
+      "condition": "订单 hy_id 不在已接受的会员表（会员注销后资料清理、订单保留，老周访谈确认）",
+      "action": "quarantine",
+      "reason_code": "UNLINKED_ACCOUNT",
+      "evidence": "crm_order_export.csv 中的孤儿订单，剖析 168 条；老周访谈 MSG-09938"
+    },
+    {
+      "rule_id": "duplicate_row",
+      "condition": "整行完全重复（导出按页拉取、页间重复，老周访谈确认）",
+      "action": "deduplicate",
+      "reason_code": "DUPLICATE_PRIMARY_KEY",
+      "evidence": "crm_order_export.csv 完全重复 336 条；老周访谈 MSG-09938"
+    },
+    {
+      "rule_id": "refund_exceeds_paid",
+      "condition": "订单累计退款 amt_rfd 大于实付 amt_pay（历史手工补录错误，老周访谈确认需单独核查、不能直接改数）",
+      "action": "quarantine",
+      "reason_code": "REFUND_EXCEEDS_PAID",
+      "evidence": "老周访谈 MSG-09926、MSG-09944"
+    },
+    {
+      "rule_id": "employee_card",
+      "condition": "card_kind 为员工卡（员工内购，不算会员权益、不计入付费会员资格，陈姐访谈确认）",
+      "action": "quarantine",
+      "reason_code": "UNSUPPORTED_CARD_TYPE",
+      "evidence": "crm_card_export.csv 员工卡 299 条；陈姐访谈 MSG-09966、MSG-09970"
+    },
+    {
+      "rule_id": "money_yuan",
+      "condition": "金额字段实际单位为元、字典写整数分（老周访谈确认字典未同步）",
+      "action": "normalize",
+      "reason_code": "MONEY_UNIT_YUAN",
+      "evidence": "crm_order_export.csv 金额 168253 条带小数；老周访谈 MSG-09936"
+    },
+    {
+      "rule_id": "stat_zero",
+      "condition": "stat=0 为未激活（老周访谈确认，字典 v2.3 漏列），映射 account_status=未激活",
+      "action": "normalize",
+      "reason_code": "STATUS_UNACTIVATED",
+      "evidence": "crm_member_export.csv stat=0 共 22296 条；老周访谈 MSG-09930"
+    },
+    {
+      "rule_id": "card_kind_alias",
+      "condition": "card_kind 悦享年卡 与 悦享卡（年）为同一卡种改名前后叫法（陈姐访谈确认），统一映射为 悦享卡（年）",
+      "action": "normalize",
+      "reason_code": "CARD_KIND_ALIAS",
+      "evidence": "crm_card_export.csv 悦享年卡 8178 条；陈姐访谈 MSG-09966"
+    }
+  ],
+  "raw_preservation": {
+    "original_files": "原始 CSV 只读保留并计算 SHA-256，写入 manifest.source_sha256",
+    "notes": "member_notes.csv 保留 member_id、source_file、source_row、source_field=tag、raw_text（字段完整原值）、note_text、category",
+    "quarantine": "quarantine.csv 保留 record_type、source_file、source_row、reason_code、raw_json（json.dumps 完整原记录）"
+  }
+}
