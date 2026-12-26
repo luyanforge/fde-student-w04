@@ -7,7 +7,7 @@
   "role_id": "ROLE-LIN",
   "scenario_version": "w04-scenario-0.1.5",
   "purpose": "核对 W04 会员 tag 字段的标准标签清单、标签与备注的切分和保留规则、触达限制备注识别、备注分类，以及回访/勿扰工作账的用法与口径",
-  "state": "active",
+  "state": "ended",
   "messages": [
     {
       "id": "MSG-09945",

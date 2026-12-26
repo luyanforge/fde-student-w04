@@ -7,7 +7,7 @@
   "role_id": "ROLE-ZHOU",
   "scenario_version": "w04-scenario-0.1.5",
   "purpose": "核对 W04 青禾原始数据的来源、导出方式、字段含义与已知问题：stat 取值 0、src_ch 系统导入、reg_shop 与门店表不一致、金额单位、孤儿订单与完全重复行、card_kind 别名/员工卡、area 大区",
-  "state": "active",
+  "state": "ended",
   "messages": [
     {
       "id": "MSG-09926",

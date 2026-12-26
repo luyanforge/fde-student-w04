@@ -7,7 +7,7 @@
   "role_id": "ROLE-CHEN",
   "scenario_version": "w04-scenario-0.1.5",
   "purpose": "核对 W04 会员卡 card_kind 取值：「悦享年卡」与「悦享卡（年）」是否同一卡种、「员工卡」算不算有效契约卡种，以及卡有效期字段口径",
-  "state": "active",
+  "state": "ended",
   "messages": [
     {
       "id": "MSG-09964",
